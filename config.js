@@ -9,8 +9,8 @@
 */
 
 const CONFIG = {
-  WEB_APP_URL: "วางลิงก์ Web App ของคุณตรงนี้ เช่น https://script.google.com/macros/s/xxxxxxxxxxxxxxxxxxxxxxxxxx/exec",
-  SHARED_TOKEN: "CHANGE_ME_TOKEN",
+  WEB_APP_URL: "https://script.google.com/macros/s/AKfycbzV1lODH7Jks76KCksM8WoiawYdyCX4sTgTGe0G2OvJ3ZwYbwJqPGBUoQAgrp2Wi98TkQ/exec",
+  SHARED_TOKEN: "noona-booth-2026-secret",
 
   YEAR: 2026,
 
