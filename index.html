@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ตารางออกบูธทีมการตลาด 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="icon">🎪</div>
+    <div>
+      <h1>ตารางออกบูธทีมการตลาด</h1>
+      <p>ปี 2026 · กดที่วันเพื่อเพิ่ม/แก้ไขข้อมูลบูธ ข้อมูลเก็บใน Google Sheets ให้ทีมขายดูได้แบบเรียลไทม์</p>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="month-bar" id="monthBar"></div>
+
+  <div class="calendar-card">
+    <div class="cal-title" id="calTitle"></div>
+    <div class="legend" id="catLegend" style="margin:0 6px 14px;"></div>
+    <div class="grid" id="dowRow"></div>
+    <div class="grid" id="calGrid" style="margin-top:6px;"></div>
+  </div>
+
+  <div class="status" id="status">กำลังโหลดข้อมูล...</div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modalDate">📅 วันที่</h2>
+    <div id="existingList" class="existing"></div>
+    <p class="empty-note" id="emptyNote" style="display:none;">ยังไม่มีบูธในวันนี้ เพิ่มรายการแรกได้เลย</p>
+
+    <label>ชื่อบูธ / กิจกรรม</label>
+    <input type="text" id="fTitle" placeholder="เช่น บูธออกร้าน ห้างเซ็นทรัล">
+
+    <label>สถานที่</label>
+    <input type="text" id="fLocation" placeholder="เช่น เซ็นทรัลพระราม 2 ชั้น 1">
+
+    <div class="row-2">
+      <div>
+        <label>วันที่เริ่ม</label>
+        <input type="date" id="fStartDate">
+      </div>
+      <div>
+        <label>วันที่สิ้นสุด</label>
+        <input type="date" id="fEndDate">
+      </div>
+    </div>
+    <p class="hint">ถ้าออกบูธหลายวันติดกัน (เช่น 7 วัน) ใส่วันที่สิ้นสุดได้เลย ไม่ต้องสร้างรายการซ้ำทุกวัน</p>
+
+    <label>เวลา</label>
+    <input type="time" id="fTime">
+
+    <label>ผู้รับผิดชอบ</label>
+    <input type="text" id="fOwner" placeholder="ชื่อทีม/ผู้ดูแล">
+
+    <label>แบรนด์รถยนต์</label>
+    <div class="cat-options" id="brandOptions"></div>
+
+    <label>หมวดหมู่</label>
+    <div class="cat-options" id="catOptions"></div>
+
+    <label>ค่าใช้จ่าย (บาท)</label>
+    <input type="number" id="fCost" min="0" step="1" placeholder="เช่น 15000">
+
+    <label>รูปภาพบูธ (เก็บใน Google Drive)</label>
+    <input type="file" id="fImage" accept="image/*">
+    <img id="imgPreview" style="display:none;" alt="ตัวอย่างรูปบูธ">
+    <button type="button" class="btn" id="removeImageBtn" style="margin-top:8px;width:auto;padding:6px 14px;font-size:12px;">ลบรูปที่เลือก</button>
+
+    <label>โน้ตเพิ่มเติม</label>
+    <textarea id="fNote" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea>
+
+    <div class="modal-actions">
+      <button class="btn" id="cancelBtn">ยกเลิก</button>
+      <button class="btn primary" id="saveBtn">＋ เพิ่มรายการ</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn close-only" id="doneBtn">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
